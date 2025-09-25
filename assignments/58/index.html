@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinite Scrolling</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Infinite Scrolling</h1>
+    </header>
+    <main>
+        <div class="content-grid" aria-live="polite">
+            <!-- Initial content will be added by JavaScript -->
+        </div>
+        <div class="loading">Loading more content...</div>
+    </main>
+
+    <div class="nav-button" style="border: 1px solid gray; padding: 15px; margin-top: 20px; border-radius: 8px; display: inline-block; text-align: center;">
+        <p>Press this button to navigate to main page</p>
+        <button type="button" onclick="location.href='../../index.html'">Click Me!</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

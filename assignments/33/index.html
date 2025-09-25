@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 33</title>
+</head>
+<body>
+    <form id="contact-form" aria-labelledby="form-title">
+        <h1 id="form-title">Contact Us</h1>
+        
+        <div>
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" required aria-required="true" aria-describedby="name-desc">
+            <p id="name-desc">Please enter your full name.</p>
+        </div>
+        
+        <div>
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" required aria-required="true" aria-describedby="email-desc">
+            <p id="email-desc">Enter a valid email address for contact purposes.</p>
+        </div>
+        
+        <div>
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="4" required aria-required="true" aria-describedby="message-desc"></textarea>
+            <p id="message-desc">Provide your message or inquiry.</p>
+        </div>
+        
+        <div>
+            <input type="checkbox" id="subscribe" name="subscribe" aria-describedby="subscribe-desc">
+            <label for="subscribe">Subscribe to newsletter</label>
+            <p id="subscribe-desc">Check this box to receive our monthly newsletter.</p>
+        </div>
+        
+        <button type="submit" aria-label="Submit contact form">Submit</button>
+    </form>
+    
+    <div style="border: 1px solid gray; padding: 15px; margin-top: 20px; border-radius: 8px; display: inline-block; text-align: center;">
+        <p>Press this button to navigate to main page</p>
+        <button type="button" onclick="location.href='../../index.html'">Click Me!</button>
+    </div>
+</body>
+</html>

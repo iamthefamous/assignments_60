@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 47</title>
+    <link rel="stylesheet" href="static/sty;e.css">
+</head>
+<body>
+    <main>
+        <h1>Interactive SVG Graphic</h1>
+        <p>Hover over the shapes to change their colors.</p>
+        <div class="svg-container">
+            <svg viewBox="0 0 400 300" aria-label="Interactive geometric shapes">
+                <rect class="interactive-shape" x="50" y="50" width="100" height="100" fill="#3498db" aria-label="Blue rectangle" />
+                <circle class="interactive-shape" cx="250" cy="100" r="50" fill="#e74c3c" aria-label="Red circle" />
+                <rect class="interactive-shape" x="150" y="200" width="100" height="50" fill="#2ecc71" aria-label="Green rectangle" />
+            </svg>
+        </div>
+    </main>
+
+    <div class="nav-button" style="border: 1px solid gray; padding: 15px; margin-top: 20px; border-radius: 8px; display: inline-block; text-align: center;">
+        <p>Press this button to navigate to main page</p>
+        <button type="button" onclick="location.href='../../index.html'">Click Me!</button>
+    </div>
+
+    <script>
+        const shapes = document.querySelectorAll('.interactive-shape');
+
+        shapes.forEach(shape => {
+            const originalFill = shape.getAttribute('fill');
+            shape.addEventListener('mouseover', () => {
+                const randomColor = `#${Math.floor(Math.random() * 16777215).toString(16)}`;
+                shape.setAttribute('fill', randomColor);
+            });
+            shape.addEventListener('mouseout', () => {
+                shape.setAttribute('fill', originalFill);
+            });
+        });
+    </script>
+</body>
+</html>

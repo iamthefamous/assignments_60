@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 37</title>
+</head>
+<body>
+    <form id="newsletter-form" aria-labelledby="form-title">
+        <h1 id="form-title">Newsletter Signup</h1>
+        
+        <div>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required aria-required="true" aria-describedby="name-desc">
+            <p id="name-desc">Enter your full name to join our newsletter.</p>
+        </div>
+        
+        <div>
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" required aria-required="true" aria-describedby="email-desc">
+            <p id="email-desc">Provide a valid email address for newsletter updates.</p>
+        </div>
+        
+        <button type="submit" aria-label="Submit newsletter signup form">Sign Up</button>
+    </form>
+    
+    <div style="border: 1px solid gray; padding: 15px; margin-top: 20px; border-radius: 8px; display: inline-block; text-align: center;">
+        <p>Press this button to navigate to main page</p>
+        <button type="button" onclick="location.href='../../index.html'">Click Me!</button>
+    </div>
+</body>
+</html>

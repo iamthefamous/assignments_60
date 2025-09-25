@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 41</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Tech Store</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#cart">Cart (<span id="cart-count">0</span>)</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container">
+        <main class="product">
+            <img src="https://via.placeholder.com/400x300" alt="Product image: Wireless Headphones" aria-describedby="product-desc">
+            <h2>Wireless Headphones</h2>
+            <p id="product-desc">Experience high-quality sound with our premium wireless headphones. Features include noise cancellation, 20-hour battery life, and comfortable ear cushions.</p>
+            <div class="price">$99.99</div>
+            <button class="add-to-cart" aria-label="Add Wireless Headphones to cart">Add to Cart</button>
+            <span class="cart-counter">Items in cart: <span id="cart-total">0</span></span>
+        </main>
+        <aside>
+            <h2>Related Products</h2>
+            <ul>
+                <li><a href="#product1">Bluetooth Speaker</a></li>
+                <li><a href="#product2">Smart Watch</a></li>
+                <li><a href="#product3">Wireless Charger</a></li>
+            </ul>
+        </aside>
+    </div>
+    <footer>
+        <p>&copy; 2025 Tech Store</p>
+    </footer>
+
+    <div class="nav-button" style="border: 1px solid gray; padding: 15px; margin-top: 20px; border-radius: 8px; display: inline-block; text-align: center;">
+        <p>Press this button to navigate to main page</p>
+        <button type="button" onclick="location.href='../../index.html'">Click Me!</button>
+    </div>
+
+    <script>
+        let cartCount = 0;
+        const cartTotal = document.getElementById('cart-total');
+        const cartNav = document.getElementById('cart-count');
+        const addToCartButton = document.querySelector('.add-to-cart');
+
+        addToCartButton.addEventListener('click', () => {
+            cartCount++;
+            cartTotal.textContent = cartCount;
+            cartNav.textContent = cartCount;
+        });
+    </script>
+</body>
+</html>

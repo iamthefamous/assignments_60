@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple PWA</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2c3e50">
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Simple PWA</h1>
+    </header>
+    <main>
+        <p>Welcome to this Progressive Web App. It works offline and can be installed on your device.</p>
+        <p class="offline-notice">You are currently offline, but the app is still functional.</p>
+    </main>
+
+    <div class="nav-button" style="border: 1px solid gray; padding: 15px; margin-top: 20px; border-radius: 8px; display: inline-block; text-align: center;">
+        <p>Press this button to navigate to main page</p>
+        <button type="button" onclick="location.href='../../index.html'">Click Me!</button>
+    </div>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(error => {
+                    console.error('Service Worker registration failed:', error);
+                });
+            });
+        }
+
+        window.addEventListener('offline', () => {
+            document.body.classList.add('offline');
+        });
+
+        window.addEventListener('online', () => {
+            document.body.classList.remove('offline');
+        });
+    </script>
+</body>
+</html>

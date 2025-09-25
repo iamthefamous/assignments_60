@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 48</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <div class="form-container">
+        <h1>Registration Form</h1>
+        <form id="registration-form" novalidate>
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required aria-required="true" aria-describedby="name-error">
+                <span id="name-error" class="error">Please enter your full name.</span>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required aria-required="true" aria-describedby="email-error">
+                <span id="email-error" class="error">Please enter a valid email address.</span>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required aria-required="true" aria-describedby="phone-error">
+                <span id="phone-error" class="error">Please enter a valid 10-digit phone number.</span>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" minlength="8" required aria-required="true" aria-describedby="password-error password-strength">
+                <span id="password-error" class="error">Password must be at least 8 characters long.</span>
+                <span id="password-strength" class="password-strength">Password strength: Weak</span>
+            </div>
+            <button type="submit" disabled>Submit</button>
+        </form>
+    </div>
+
+    <div class="nav-button" style="border: 1px solid gray; padding: 15px; margin-top: 20px; border-radius: 8px; display: inline-block; text-align: center;">
+        <p>Press this button to navigate to main page</p>
+        <button type="button" onclick="location.href='../../index.html'">Click Me!</button>
+    </div>
+
+    <script>
+        const form = document.getElementById('registration-form');
+        const inputs = form.querySelectorAll('input');
+        const submitBtn = form.querySelector('button[type="submit"]');
+
+        function validateForm() {
+            let isValid = true;
+            inputs.forEach(input => {
+                const error = document.getElementById(`${input.id}-error`);
+                if (!input.checkValidity()) {
+                    input.setAttribute('aria-invalid', 'true');
+                    error.classList.add('active');
+                    isValid = false;
+                } else {
+                    input.setAttribute('aria-invalid', 'false');
+                    error.classList.remove('active');
+                }
+            });
+            submitBtn.disabled = !isValid;
+        }
+
+        function checkPasswordStrength() {
+            const password = document.getElementById('password').value;
+            const strength = document.getElementById('password-strength');
+            let strengthText = 'Weak';
+            let color = '#e74c3c';
+
+            if (password.length >= 12 && /[A-Z]/.test(password) && /[0-9]/.test(password) && /[^A-Za-z0-9]/.test(password)) {
+                strengthText = 'Strong';
+                color = '#2ecc71';
+            } else if (password.length >= 8) {
+                strengthText = 'Medium';
+                color = '#f1c40f';
+            }
+
+            strength.textContent = `Password strength: ${strengthText}`;
+            strength.style.color = color;
+        }
+
+        inputs.forEach(input => {
+            input.addEventListener('input', () => {
+                validateForm();
+                if (input.id === 'password') {
+                    checkPasswordStrength();
+                }
+            });
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (form.checkValidity()) {
+                alert('Form submitted successfully!');
+            }
+        });
+    </script>
+</body>
+</html>

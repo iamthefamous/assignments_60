@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom File Upload</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <div class="upload-container">
+        <h1>Custom File Upload</h1>
+        <div class="file-upload">
+            <input type="file" id="fileInput" aria-describedby="file-name">
+            <label for="fileInput" class="upload-button">Choose File</label>
+            <br>
+            <br>
+            <span id="file-name" class="file-name">No file selected</span>
+        </div>
+    </div>
+
+    <div class="nav-button" style="border: 1px solid gray; padding: 15px; margin-top: 20px; border-radius: 8px; display: inline-block; text-align: center;">
+        <p>Press this button to navigate to main page</p>
+        <button type="button" onclick="location.href='../../index.html'">Click Me!</button>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const fileNameDisplay = document.getElementById('file-name');
+
+        fileInput.addEventListener('change', () => {
+            const file = fileInput.files[0];
+            fileNameDisplay.textContent = file ? file.name : 'No file selected';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 46r</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <main>
+        <h1>Custom Video Player</h1>
+        <div class="video-container">
+            <video id="video" controls="false" aria-label="Video player">
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="controls">
+                <button id="play-pause" aria-label="Play video">Play</button>
+                <button id="mute" aria-label="Mute video">Mute</button>
+                <label for="volume">Volume:</label>
+                <input type="range" id="volume" min="0" max="1" step="0.1" value="1" aria-label="Volume control">
+            </div>
+        </div>
+    </main>
+
+    <div class="nav-button" style="border: 1px solid gray; padding: 15px; margin-top: 20px; border-radius: 8px; display: inline-block; text-align: center;">
+        <p>Press this button to navigate to main page</p>
+        <button type="button" onclick="location.href='../../index.html'">Click Me!</button>
+    </div>
+
+    <script>
+        const video = document.getElementById('video');
+        const playPauseBtn = document.getElementById('play-pause');
+        const muteBtn = document.getElementById('mute');
+        const volumeSlider = document.getElementById('volume');
+
+        playPauseBtn.addEventListener('click', () => {
+            if (video.paused) {
+                video.play();
+                playPauseBtn.textContent = 'Pause';
+                playPauseBtn.setAttribute('aria-label', 'Pause video');
+            } else {
+                video.pause();
+                playPauseBtn.textContent = 'Play';
+                playPauseBtn.setAttribute('aria-label', 'Play video');
+            }
+        });
+
+        muteBtn.addEventListener('click', () => {
+            video.muted = !video.muted;
+            muteBtn.textContent = video.muted ? 'Unmute' : 'Mute';
+            muteBtn.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
+        });
+
+        volumeSlider.addEventListener('input', () => {
+            video.volume = volumeSlider.value;
+            video.muted = volumeSlider.value === '0';
+            muteBtn.textContent = video.muted ? 'Unmute' : 'Mute';
+            muteBtn.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
+        });
+
+        // Keyboard support
+        playPauseBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                playPauseBtn.click();
+            }
+        });
+
+        muteBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                muteBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>

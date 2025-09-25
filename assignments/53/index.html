@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complex Form with Validation</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <div class="form-container">
+        <h1>Event Registration Form</h1>
+        <form id="complex-form" novalidate>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" pattern="[A-Za-z0-9]{3,}" required aria-required="true" aria-describedby="username-error">
+                <span id="username-error" class="error">Username must be at least 3 characters (letters or numbers only).</span>
+            </div>
+            <div class="form-group">
+                <label for="event-date">Event Date</label>
+                <input type="date" id="event-date" name="event-date" required aria-required="true" aria-describedby="event-date-error">
+                <span id="event-date-error" class="error">Please select a valid date.</span>
+            </div>
+            <div class="form-group">
+                <label for="satisfaction">Satisfaction Level (0-100)</label>
+                <input type="range" id="satisfaction" name="satisfaction" min="0" max="100" value="50" required aria-required="true" aria-describedby="satisfaction-error">
+                <span id="satisfaction-error" class="error">Please adjust the satisfaction level.</span>
+            </div>
+            <div class="form-group">
+                <label for="color">Favorite Color</label>
+                <input type="color" id="color" name="color" value="#3498db" required aria-required="true" aria-describedby="color-error">
+                <span id="color-error" class="error">Please select a color.</span>
+            </div>
+            <button type="submit" disabled>Submit</button>
+        </form>
+    </div>
+
+    <div class="nav-button" style="border: 1px solid gray; padding: 15px; margin-top: 20px; border-radius: 8px; display: inline-block; text-align: center;">
+        <p>Press this button to navigate to main page</p>
+        <button type="button" onclick="location.href='../../index.html'">Click Me!</button>
+    </div>
+
+    <script>
+        const form = document.getElementById('complex-form');
+        const inputs = form.querySelectorAll('input');
+        const submitBtn = form.querySelector('button[type="submit"]');
+
+        function validateForm() {
+            let isValid = true;
+            inputs.forEach(input => {
+                const error = document.getElementById(`${input.id}-error`);
+                if (!input.checkValidity()) {
+                    input.setAttribute('aria-invalid', 'true');
+                    error.classList.add('active');
+                    isValid = false;
+                } else {
+                    input.setAttribute('aria-invalid', 'false');
+                    error.classList.remove('active');
+                }
+            });
+            submitBtn.disabled = !isValid;
+        }
+
+        inputs.forEach(input => {
+            input.addEventListener('input', validateForm);
+            input.addEventListener('change', validateForm); // For date and color inputs
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (form.checkValidity()) {
+                alert('Form submitted successfully!');
+            }
+        });
+    </script>
+</body>
+</html>

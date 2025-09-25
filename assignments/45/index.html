@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 45</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <div class="form-container">
+        <h1>Multi-Step Registration</h1>
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="3">
+            <div class="progress-step active" id="step-1">Personal Info</div>
+            <div class="progress-step" id="step-2">Contact Info</div>
+            <div class="progress-step" id="step-3">Confirmation</div>
+        </div>
+        <form id="multi-step-form" aria-live="polite">
+            <div class="form-step active" id="form-step-1">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required aria-required="true" aria-describedby="name-desc">
+                    <p id="name-desc" class="sr-only">Enter your full name.</p>
+                </div>
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="age" required aria-required="true" aria-describedby="age-desc">
+                    <p id="age-desc" class="sr-only">Enter your age.</p>
+                </div>
+                <div class="button-group">
+                    <button type="button" disabled aria-disabled="true">Previous</button>
+                    <button type="button" onclick="nextStep(2)">Next</button>
+                </div>
+            </div>
+            <div class="form-step" id="form-step-2">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required aria-required="true" aria-describedby="email-desc">
+                    <p id="email-desc" class="sr-only">Enter your email address.</p>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required aria-required="true" aria-describedby="phone-desc">
+                    <p id="phone-desc" class="sr-only">Enter your phone number.</p>
+                </div>
+                <div class="button-group">
+                    <button type="button" onclick="prevStep(1)">Previous</button>
+                    <button type="button" onclick="nextStep(3)">Next</button>
+                </div>
+            </div>
+            <div class="form-step" id="form-step-3">
+                <div class="confirmation">
+                    <h2>Review Your Information</h2>
+                    <p><strong>Name:</strong> <span id="confirm-name"></span></p>
+                    <p><strong>Age:</strong> <span id="confirm-age"></span></p>
+                    <p><strong>Email:</strong> <span id="confirm-email"></span></p>
+                    <p><strong>Phone:</strong> <span id="confirm-phone"></span></p>
+                </div>
+                <div class="button-group">
+                    <button type="button" onclick="prevStep(2)">Previous</button>
+                    <button type="submit">Submit</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="nav-button" style="border: 1px solid gray; padding: 15px; margin-top: 20px; border-radius: 8px; display: inline-block; text-align: center;">
+        <p>Press this button to navigate to main page</p>
+        <button type="button" onclick="location.href='../../index.html'">Click Me!</button>
+    </div>
+
+    <script>
+        function nextStep(step) {
+            document.querySelectorAll('.form-step').forEach(step => step.classList.remove('active'));
+            document.querySelectorAll('.progress-step').forEach(step => step.classList.remove('active'));
+            document.getElementById(`form-step-${step}`).classList.add('active');
+            document.getElementById(`step-${step}`).classList.add('active');
+
+            if (step === 3) {
+                document.getElementById('confirm-name').textContent = document.getElementById('name').value || 'Not provided';
+                document.getElementById('confirm-age').textContent = document.getElementById('age').value || 'Not provided';
+                document.getElementById('confirm-email').textContent = document.getElementById('email').value || 'Not provided';
+                document.getElementById('confirm-phone').textContent = document.getElementById('phone').value || 'Not provided';
+            }
+        }
+
+        function prevStep(step) {
+            document.querySelectorAll('.form-step').forEach(step => step.classList.remove('active'));
+            document.querySelectorAll('.progress-step').forEach(step => step.classList.remove('active'));
+            document.getElementById(`form-step-${step}`).classList.add('active');
+            document.getElementById(`step-${step}`).classList.add('active');
+        }
+
+        document.getElementById('multi-step-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Form submitted successfully!');
+        });
+    </script>
+</body>
+</html>

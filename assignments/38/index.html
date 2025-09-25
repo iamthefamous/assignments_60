@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 38</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <button type="button" onclick="openModal()" aria-label="Open modal popup">Open Modal</button>
+    
+    <div id="myModal" class="modal" role="dialog" aria-labelledby="modal-title" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-button" onclick="closeModal()" aria-label="Close modal">&times;</button>
+            <h2 id="modal-title">Modal Popup</h2>
+            <p>This is a simple modal popup. Click the close button or outside the modal to close it.</p>
+        </div>
+    </div>
+    
+    <div style="border: 1px solid gray; padding: 15px; margin-top: 20px; border-radius: 8px; display: inline-block; text-align: center;">
+        <p>Press this button to navigate to main page</p>
+        <button type="button" onclick="location.href='../../index.html'">Click Me!</button>
+    </div>
+
+    <script>
+        function openModal() {
+            document.getElementById('myModal').style.display = 'flex';
+            document.getElementById('myModal').setAttribute('aria-hidden', 'false');
+        }
+
+        function closeModal() {
+            document.getElementById('myModal').style.display = 'none';
+            document.getElementById('myModal').setAttribute('aria-hidden', 'true');
+        }
+
+        // Close modal when clicking outside the modal content
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

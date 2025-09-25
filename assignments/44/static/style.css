@@ -1,0 +1,55 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 2rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.accordion {
+    margin-bottom: 1rem;
+}
+
+.accordion-button {
+    width: 100%;
+    padding: 1rem;
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    border: none;
+    text-align: left;
+    font-size: 1.1rem;
+    cursor: pointer;
+    outline: none;
+}
+
+.accordion-button:hover,
+.accordion-button:focus {
+    background-color: #34495e;
+}
+
+.accordion-content {
+    display: none;
+    padding: 1rem;
+    background-color: #f4f4f4;
+    border: 1px solid #ddd;
+}
+
+.accordion-content.active {
+    display: block;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 1rem;
+    }
+
+    .accordion-button {
+        font-size: 1rem;
+        padding: 0.8rem;
+    }
+
+    .accordion-content {
+        padding: 0.8rem;
+    }
+}

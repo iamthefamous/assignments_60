@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 40</title>
+    <style>
+        canvas {
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Canvas Drawing</h1>
+    </header>
+    <section>
+        <h2>Simple Shapes</h2>
+        <p>Below is a canvas with a rectangle and a circle drawn using JavaScript.</p>
+        <canvas id="myCanvas" width="300" height="200" aria-label="Canvas with a rectangle and a circle"></canvas>
+    </section>
+    
+    <div style="border: 1px solid gray; padding: 15px; margin-top: 20px; border-radius: 8px; display: inline-block; text-align: center;">
+        <p>Press this button to navigate to main page</p>
+        <button type="button" onclick="location.href='../../index.html'">Click Me!</button>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('myCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Draw a rectangle
+        ctx.fillStyle = 'blue';
+        ctx.fillRect(20, 20, 100, 80);
+
+        // Draw a circle
+        ctx.beginPath();
+        ctx.arc(200, 100, 50, 0, 2 * Math.PI);
+        ctx.fillStyle = 'red';
+        ctx.fill();
+    </script>
+</body>
+</html>

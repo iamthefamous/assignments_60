@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multilingual Website</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 id="title">Welcome to Our Website</h1>
+        </header>
+        <div class="language-switcher">
+            <label for="language" class="sr-only">Select Language</label>
+            <select id="language" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="es">Español</option>
+            </select>
+        </div>
+        <main>
+            <p id="description">This is a simple multilingual website. Use the dropdown above to switch between English and Spanish.</p>
+        </main>
+    </div>
+
+    <div class="nav-button" style="border: 1px solid gray; padding: 15px; margin-top: 20px; border-radius: 8px; display: inline-block; text-align: center;">
+        <p>Press this button to navigate to main page</p>
+        <button type="button" onclick="location.href='../../index.html'">Click Me!</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

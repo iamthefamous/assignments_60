@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 42</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <main>
+        <h1>Accessible Accordion</h1>
+        <div class="accordion">
+            <button class="accordion-button" aria-expanded="false" aria-controls="panel1" id="button1">Section 1</button>
+            <section class="accordion-content" id="panel1" role="region" aria-labelledby="button1">
+                <p>This is the content for Section 1. It can be toggled by clicking the button above or using the Enter/Space key.</p>
+            </section>
+        </div>
+        <div class="accordion">
+            <button class="accordion-button" aria-expanded="false" aria-controls="panel2" id="button2">Section 2</button>
+            <section class="accordion-content" id="panel2" role="region" aria-labelledby="button2">
+                <p>This is the content for Section 2. The accordion is fully accessible with ARIA attributes.</p>
+            </section>
+        </div>
+        <div class="accordion">
+            <button class="accordion-button" aria-expanded="false" aria-controls="panel3" id="button3">Section 3</button>
+            <section class="accordion-content" id="panel3" role="region" aria-labelledby="button3">
+                <p>This is the content for Section 3. Keyboard navigation and screen reader support are included.</p>
+            </section>
+        </div>
+    </main>
+
+    <div style="border: 1px solid gray; padding: 15px; margin-top: 20px; border-radius: 8px; display: inline-block; text-align: center;">
+        <p>Press this button to navigate to main page</p>
+        <button type="button" onclick="location.href='../../index.html'">Click Me!</button>
+    </div>
+
+    <script>
+        const buttons = document.querySelectorAll('.accordion-button');
+
+        buttons.forEach(button => {
+            button.addEventListener('click', () => toggleAccordion(button));
+            button.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleAccordion(button);
+                }
+            });
+        });
+
+        function toggleAccordion(button) {
+            const content = document.getElementById(button.getAttribute('aria-controls'));
+            const isExpanded = button.getAttribute('aria-expanded') === 'true';
+
+            button.setAttribute('aria-expanded', !isExpanded);
+            content.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
